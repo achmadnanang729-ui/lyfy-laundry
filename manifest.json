@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "LYFY Laundry",
+  "short_name": "LYFY Laundry",
+  "description": "Pesan layanan laundry LYFY dari rumah.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7fafc",
+  "theme_color": "#1769aa",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

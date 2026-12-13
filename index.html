@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1769aa">
+  <meta name="description" content="Pesan layanan laundry LYFY dari rumah. Pilih paket, layanan setrika, dan metode pengambilan.">
+  <title>LYFY Laundry | Pesan Laundry</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">L</div>
+    <div>
+      <div class="brand-name">LYFY <span>LAUNDRY</span></div>
+      <div class="tagline">Your Laundry, Our Priority.</div>
+    </div>
+    <span class="open-pill">Pemesanan online</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">LAUNDRY MADE EASIER</p>
+      <h1>Pakaian bersih,<br><span>tanpa repot.</span></h1>
+      <p>Pesan dari rumah. Kami siap membantu kebutuhan laundry Anda.</p>
+      <a class="hero-link" href="#form-pesan">Pesan sekarang <span>↓</span></a>
+    </section>
+
+    <section class="price-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PILIHAN LAYANAN</p>
+          <h2>Paket laundry</h2>
+        </div>
+        <p class="muted small">Harga per kilogram</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card">
+          <span class="package-time">3 HARI</span>
+          <h3>Reguler</h3>
+          <strong>Rp3.500<span>/kg</span></strong>
+          <p>Untuk kebutuhan harian.</p>
+        </article>
+        <article class="price-card featured">
+          <span class="package-time">2 HARI</span>
+          <h3>Mid</h3>
+          <strong>Rp4.000<span>/kg</span></strong>
+          <p>Lebih cepat, tetap praktis.</p>
+        </article>
+        <article class="price-card">
+          <span class="package-time">1 HARI</span>
+          <h3>Flash</h3>
+          <strong>Rp5.500<span>/kg</span></strong>
+          <p>Untuk kebutuhan lebih cepat.</p>
+        </article>
+      </div>
+      <p class="price-note">Cuci saja sesuai harga paket. Cuci + setrika dikenakan tambahan Rp500/kg.</p>
+    </section>
+
+    <section class="form-section" id="form-pesan">
+      <p class="eyebrow">FORM PEMESANAN</p>
+      <h2>Pesan laundry Anda</h2>
+      <p class="muted">Isi data berikut. Pesanan akan diteruskan ke WhatsApp admin untuk konfirmasi.</p>
+
+      <form id="orderForm">
+        <div class="field">
+          <label for="name">Nama lengkap</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Nama Anda" required>
+        </div>
+        <div class="field">
+          <label for="phone">Nomor WhatsApp pelanggan</label>
+          <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required>
+        </div>
+        <div class="field">
+          <label for="package">Paket laundry</label>
+          <select id="package" name="package" required>
+            <option value="Reguler" selected>Reguler — 3 hari (Rp3.500/kg)</option>
+            <option value="Mid">Mid — 2 hari (Rp4.000/kg)</option>
+            <option value="Flash">Flash — 1 hari (Rp5.500/kg)</option>
+          </select>
+        </div>
+        <fieldset class="field choice-field">
+          <legend>Jenis pengerjaan</legend>
+          <label class="choice"><input type="radio" name="ironing" value="Cuci saja" checked> <span><b>Cuci saja</b><small>Tanpa setrika</small></span></label>
+          <label class="choice"><input type="radio" name="ironing" value="Cuci + setrika"> <span><b>Cuci + setrika</b><small>Tambahan Rp500/kg</small></span></label>
+        </fieldset>
+        <div class="field">
+          <label for="weight">Perkiraan berat (kg) <span class="optional">opsional</span></label>
+          <input id="weight" name="weight" type="number" min="1" step="0.5" placeholder="Contoh: 3">
+          <p class="hint">Berat dan total akhir akan dikonfirmasi setelah pakaian ditimbang.</p>
+        </div>
+        <div class="estimate">
+          <div><span>Estimasi biaya</span><small id="estimateDetail">Pilih paket dan jenis pengerjaan</small></div>
+          <strong id="estimatePrice">Belum dihitung</strong>
+        </div>
+
+        <fieldset class="field choice-field">
+          <legend>Metode pengambilan</legend>
+          <label class="choice"><input type="radio" name="pickup" value="Jemput ke rumah" checked> <span><b>Jemput ke rumah</b><small>Driver menjemput pakaian Anda</small></span></label>
+          <label class="choice"><input type="radio" name="pickup" value="Antar sendiri"> <span><b>Antar sendiri</b><small>Anda mengantar ke LYFY Laundry</small></span></label>
+        </fieldset>
+        <div class="field" id="addressField">
+          <label for="address">Alamat lengkap penjemputan</label>
+          <textarea id="address" name="address" rows="3" placeholder="Nama jalan, RT/RW, desa/kelurahan, patokan rumah"></textarea>
+        </div>
+        <div class="field" id="scheduleField">
+          <label for="schedule">Tanggal penjemputan / pengantaran</label>
+          <input id="schedule" name="schedule" type="date">
+        </div>
+        <div class="field">
+          <label for="payment">Metode pembayaran</label>
+          <select id="payment" name="payment" required>
+            <option value="Tunai">Tunai</option>
+            <option value="Transfer bank">Transfer bank</option>
+            <option value="QRIS">QRIS</option>
+          </select>
+          <p class="hint">Pembayaran transfer/QRIS akan dikonfirmasi admin. Jangan mengirim uang sebelum menerima instruksi resmi.</p>
+        </div>
+        <div class="field">
+          <label for="notes">Catatan tambahan <span class="optional">opsional</span></label>
+          <textarea id="notes" name="notes" rows="2" placeholder="Contoh: rumah pagar hitam, dekat toko ..."></textarea>
+        </div>
+        <button class="submit-button" type="submit">Kirim pesanan melalui WhatsApp <span>→</span></button>
+        <p class="form-footnote">Dengan mengirim pesanan, Anda setuju data di atas diteruskan ke admin LYFY Laundry melalui WhatsApp.</p>
+      </form>
+    </section>
+
+    <section class="service-note">
+      <h2>Informasi penjemputan</h2>
+      <p>Area 0–2 km: gratis penjemputan. Area 2–5 km: gratis dengan minimal 3 kg. Jarak dan ketersediaan driver akan dikonfirmasi admin.</p>
+      <p><b>Alamat LYFY:</b> di depan Yana Fashion, Link. Kiring, Kecamatan Semanding, Kabupaten Tuban.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand-name">LYFY <span>LAUNDRY</span></div>
+    <p>Your Laundry, Our Priority.</p>
+    <small>© <span id="year"></span> LYFY Laundry</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
