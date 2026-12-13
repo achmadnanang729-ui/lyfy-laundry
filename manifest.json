@@ -1,33 +1,27 @@
 {
   "id": "./",
   "name": "LYFY Laundry",
-  "short_name": "LYFY Laundry",
+  "short_name": "LYFY",
   "description": "Pesan layanan laundry LYFY dari rumah.",
   "lang": "id-ID",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7fafc",
-  "theme_color": "#1769aa",
+  "background_color": "#FFFBE8",
+  "theme_color": "#05A9B9",
   "icons": [
-  {
-    "src": "icon-192.png",
-    "sizes": "192x192",
-    "type": "image/png",
-    "purpose": "any"
-  },
-  {
-    "src": "icon-512.png",
-    "sizes": "512x512",
-    "type": "image/png",
-    "purpose": "any"
-  }
-]
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
