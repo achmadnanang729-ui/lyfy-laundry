@@ -36,3 +36,52 @@ textarea {
   object-fit: contain;
   display: block;
 }
+/* IDENTITAS WARNA LYFY LAUNDRY */
+:root {
+  --blue: #05A9B9;
+  --navy: #263B40;
+  --pale: #FFFBE8;
+  --ink: #263B40;
+  --muted: #687B7D;
+  --line: #DCE9E5;
+  --white: #FFFFFF;
+}
+
+body {
+  background: #FFFBE8;
+}
+
+.hero {
+  background: linear-gradient(130deg, #087F8C, #05A9B9);
+}
+
+.eyebrow {
+  color: #05A9B9;
+}
+
+.price-card.featured {
+  background: #F2FBF9;
+  border-color: #05A9B9;
+}
+
+.form-section {
+  background: #FFFFFF;
+}
+
+.service-note {
+  background: #EAF7F5;
+}
+
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.submit-button {
+  background: #05A9B9;
+}
+
+.submit-button:hover {
+  background: #087F8C;
+}
