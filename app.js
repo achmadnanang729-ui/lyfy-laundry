@@ -1,5 +1,5 @@
 // GANTI nomor di bawah dengan nomor WhatsApp admin LYFY dalam format internasional.
-const ADMIN_WHATSAPP = "628XXXXXXXXXX";
+const ADMIN_WHATSAPP = "6289515491026";
 
 const prices = { Reguler: 3500, Mid: 4000, Flash: 5500 };
 const form = document.getElementById("orderForm");
