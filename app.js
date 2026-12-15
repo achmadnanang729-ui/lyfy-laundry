@@ -40,6 +40,50 @@ const gpsButton = document.getElementById("getLocationBtn");
 const saveLocationButton = document.getElementById("saveLocationBtn");
 const locationStatus = document.getElementById("locationStatus");
 
+const distanceInfo = document.getElementById("distanceInfo");
+
+const LYFY_LAT = -6.940825;
+const LYFY_LNG = 112.0917;
+
+// MENGHITUNG JARAK PERJALANAN KE LYFY
+async function calculateDistance(lat, lng) {
+  if (!distanceInfo) return;
+
+  distanceInfo.textContent = "Sedang menghitung jarak ke LYFY Laundry...";
+
+  try {
+    const url =
+      `https://router.project-osrm.org/route/v1/driving/${lng},${lat};${LYFY_LNG},${LYFY_LAT}?overview=false`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (data.code !== "Ok" || !data.routes.length) {
+      throw new Error("Rute tidak ditemukan");
+    }
+
+    const distanceKm = data.routes[0].distance / 1000;
+
+    let message = "";
+
+    if (distanceKm <= 2) {
+      message = "Gratis antar-jemput.";
+    } else if (distanceKm <= 5) {
+      message = "Gratis antar-jemput dengan minimal 3 kg.";
+    } else {
+      message = "Di luar jangkauan gratis. Silakan konfirmasi biaya.";
+    }
+
+    distanceInfo.textContent =
+      `Jarak perjalanan ke LYFY: ${distanceKm.toFixed(2)} km. ${message}`;
+
+  } catch (error) {
+    distanceInfo.textContent =
+      "Jarak belum dapat dihitung. Silakan coba kembali.";
+  }
+}
+
+
 let customerMap = null;
 let customerMarker = null;
 let selectedLocation = null;
