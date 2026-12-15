@@ -33,6 +33,96 @@ function updatePickupFields() {
   scheduleField.querySelector("label").textContent =
     pickup === "Jemput ke rumah" ? "Tanggal penjemputan" : "Tanggal rencana mengantar";
 }
+
+// PETA DAN GPS PELANGGAN LYFY
+const mapElement = document.getElementById("locationMap");
+const gpsButton = document.getElementById("getLocationBtn");
+const saveLocationButton = document.getElementById("saveLocationBtn");
+const locationStatus = document.getElementById("locationStatus");
+
+let customerMap = null;
+let customerMarker = null;
+let selectedLocation = null;
+
+if (mapElement && window.L) {
+  customerMap = L.map("locationMap").setView([-6.9, 112.05], 13);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(customerMap);
+
+  function setCustomerLocation(lat, lng) {
+    selectedLocation = { lat, lng };
+
+    if (!customerMarker) {
+      customerMarker = L.marker([lat, lng], {
+        draggable: true
+      }).addTo(customerMap);
+
+      customerMarker.on("dragend", function () {
+        const point = customerMarker.getLatLng();
+        selectedLocation = {
+          lat: point.lat,
+          lng: point.lng
+        };
+        locationStatus.textContent = "Titik lokasi berhasil digeser.";
+      });
+    } else {
+      customerMarker.setLatLng([lat, lng]);
+    }
+
+    customerMap.setView([lat, lng], 17);
+  }
+
+  customerMap.on("click", function (event) {
+    setCustomerLocation(event.latlng.lat, event.latlng.lng);
+    locationStatus.textContent = "Titik lokasi dipilih. Tekan Gunakan Titik Ini.";
+  });
+
+  gpsButton.addEventListener("click", function () {
+    if (!navigator.geolocation) {
+      locationStatus.textContent = "HP atau browser tidak mendukung GPS.";
+      return;
+    }
+
+    locationStatus.textContent = "Sedang mencari lokasi Anda...";
+
+    navigator.geolocation.getCurrentPosition(
+      function (position) {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+
+        setCustomerLocation(lat, lng);
+        locationStatus.textContent = "Lokasi GPS ditemukan. Periksa titik pada peta.";
+      },
+      function (error) {
+        locationStatus.textContent =
+          "Lokasi gagal ditemukan. Periksa izin GPS dan aktifkan lokasi HP.";
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 0
+      }
+    );
+  });
+
+  saveLocationButton.addEventListener("click", function () {
+    if (!selectedLocation) {
+      locationStatus.textContent = "Pilih lokasi GPS atau titik pada peta dahulu.";
+      return;
+    }
+
+    localStorage.setItem(
+      "lyfyCustomerLocation",
+      JSON.stringify(selectedLocation)
+    );
+
+    locationStatus.textContent = "Koordinat lokasi berhasil disimpan.";
+  });
+}
+
 [packageInput, weightInput].forEach(el => el.addEventListener("input", updateEstimate));
 document.querySelectorAll('input[name="ironing"]').forEach(el => el.addEventListener("change", updateEstimate));
 pickupRadios.forEach(el => el.addEventListener("change", updatePickupFields));
