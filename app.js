@@ -177,6 +177,8 @@ async function getAddressFromCoordinates(lat, lng) {
     const alamatUnik = [...new Set(wilayah)];
 
     addressInput.value = alamatUnik.join(", ");
+    saveCustomerProfile();
+    
     addressInput.placeholder =
       "Tambahkan RT/RW dan patokan rumah Anda.";
 
