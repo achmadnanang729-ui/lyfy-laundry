@@ -121,6 +121,21 @@ if (mapElement && window.L) {
 
     locationStatus.textContent = "Koordinat lokasi berhasil disimpan.";
   });
+  // MEMUAT LOKASI PELANGGAN YANG TERSIMPAN
+const savedLocation = localStorage.getItem("lyfyCustomerLocation");
+
+if (savedLocation) {
+  try {
+    const location = JSON.parse(savedLocation);
+
+    setCustomerLocation(location.lat, location.lng);
+
+    locationStatus.textContent =
+      "Lokasi tersimpan berhasil dimuat.";
+  } catch (error) {
+    console.error("Lokasi tersimpan tidak dapat dibaca:", error);
+  }
+}
 }
 
 [packageInput, weightInput].forEach(el => el.addEventListener("input", updateEstimate));
