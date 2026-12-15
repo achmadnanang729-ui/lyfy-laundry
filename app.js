@@ -119,11 +119,13 @@ async function getAddressFromCoordinates(lat, lng) {
     const data = await response.json();
 
     const parts = [
-      data.locality,
-      data.city,
-      data.principalSubdivision,
-      data.postcode
-    ].filter(Boolean);
+  ...new Set([
+    data.locality,
+    data.city,
+    data.principalSubdivision,
+    data.postcode
+  ].filter(Boolean))
+];
 
     if (parts.length > 0) {
       addressInput.value = parts.join(", ");
