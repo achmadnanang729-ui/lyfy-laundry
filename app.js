@@ -32,6 +32,27 @@ if (addressInput && savedProfile.address) {
   addressInput.value = savedProfile.address;
 }
 
+// MENYIMPAN PROFIL PELANGGAN OTOMATIS
+function saveCustomerProfile() {
+  const profile = {
+    name: nameInput.value,
+    phone: phoneInput.value,
+    address: addressInput.value
+  };
+
+  localStorage.setItem(
+    "lyfyCustomerProfile",
+    JSON.stringify(profile)
+  );
+}
+
+[nameInput, phoneInput, addressInput].forEach(input => {
+  if (input) {
+    input.addEventListener("input", saveCustomerProfile);
+  }
+});
+
+
 function selectedValue(name) {
   return document.querySelector(`input[name="${name}"]:checked`).value;
 }
