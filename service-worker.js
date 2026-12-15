@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "lyfy-laundry-v5";
+const CACHE_NAME = "lyfy-laundry-v6";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
