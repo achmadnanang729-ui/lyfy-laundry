@@ -106,9 +106,27 @@
           <label class="choice"><input type="radio" name="pickup" value="Antar sendiri"> <span><b>Antar sendiri</b><small>Anda mengantar ke LYFY Laundry</small></span></label>
         </fieldset>
         <div class="field" id="addressField">
-          <label for="address">Alamat lengkap penjemputan</label>
-          <textarea id="address" name="address" rows="3" placeholder="Nama jalan, RT/RW, desa/kelurahan, patokan rumah"></textarea>
-        </div>
+  <label for="address">Alamat lengkap penjemputan</label>
+
+  <textarea id="address" name="address" rows="3"
+    placeholder="Nama jalan, RT/RW, desa/kelurahan, patokan rumah"></textarea>
+
+  <button type="button" id="getLocationBtn">
+    Gunakan Lokasi Saya
+  </button>
+
+  <p id="locationStatus" class="hint">
+    Aktifkan GPS untuk menemukan lokasi rumah Anda.
+  </p>
+
+  <div id="locationMap"
+    style="height:300px; width:100%; border-radius:12px; margin-top:12px;">
+  </div>
+
+  <button type="button" id="saveLocationBtn">
+    Gunakan Titik Ini
+  </button>
+</div>
         <div class="field" id="scheduleField">
           <label for="schedule">Tanggal penjemputan / pengantaran</label>
           <input id="schedule" name="schedule" type="date">
