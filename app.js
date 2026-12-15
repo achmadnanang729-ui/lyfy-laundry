@@ -99,6 +99,43 @@ if (mapElement && window.L) {
   function setCustomerLocation(lat, lng) {
     selectedLocation = { lat, lng };
     calculateDistance(lat, lng);
+    
+// MEMBACA ALAMAT DARI KOORDINAT GPS
+async function getAddressFromCoordinates(lat, lng) {
+  const addressInput = document.getElementById("address");
+
+  if (!addressInput) return;
+
+  addressInput.placeholder = "Sedang mencari alamat lokasi...";
+
+  try {
+    const url =
+      `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=id`;
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Gagal membaca alamat");
+
+    const data = await response.json();
+
+    const parts = [
+      data.locality,
+      data.city,
+      data.principalSubdivision,
+      data.postcode
+    ].filter(Boolean);
+
+    if (parts.length > 0) {
+      addressInput.value = parts.join(", ");
+      addressInput.placeholder = "Lengkapi alamat dan patokan rumah Anda.";
+    } else {
+      addressInput.placeholder = "Alamat belum ditemukan. Silakan isi manual.";
+    }
+
+  } catch (error) {
+    addressInput.placeholder = "Alamat belum ditemukan. Silakan isi manual.";
+  }
+}
+
 
     if (!customerMarker) {
       customerMarker = L.marker([lat, lng], {
