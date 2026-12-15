@@ -102,42 +102,48 @@ if (mapElement && window.L) {
     getAddressFromCoordinates(lat, lng);
     
 // MEMBACA ALAMAT DARI KOORDINAT GPS
+
 async function getAddressFromCoordinates(lat, lng) {
- const addressInput = document.getElementById("address");
+  const addressInput = document.getElementById("address");
 
   if (!addressInput) return;
 
-  addressInput.placeholder = "Sedang mencari alamat lokasi...";
+  addressInput.placeholder = "Sedang mencari alamat lengkap...";
 
   try {
     const url =
-      `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=id`;
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1&accept-language=id`;
 
     const response = await fetch(url);
-    if (!response.ok) throw new Error("Gagal membaca alamat");
 
-    const data = await response.json();
-
-    const parts = [
-  ...new Set([
-    data.locality,
-    data.city,
-    data.principalSubdivision,
-    data.postcode
-  ].filter(Boolean))
-];
-
-    if (parts.length > 0) {
-      addressInput.value = parts.join(", ");
-      addressInput.placeholder = "Lengkapi alamat dan patokan rumah Anda.";
-    } else {
-      addressInput.placeholder = "Alamat belum ditemukan. Silakan isi manual.";
+    if (!response.ok) {
+      throw new Error("Gagal mengambil alamat");
     }
 
+    const data = await response.json();
+    const a = data.address || {};
+
+    const wilayah = [
+      a.road || a.pedestrian || a.residential,
+      a.neighbourhood || a.hamlet || a.village || a.suburb,
+      a.city_district || a.district || a.county,
+      a.city || a.town || a.regency,
+      a.state,
+      a.postcode
+    ].filter(Boolean);
+
+    const alamatUnik = [...new Set(wilayah)];
+
+    addressInput.value = alamatUnik.join(", ");
+    addressInput.placeholder =
+      "Tambahkan RT/RW dan patokan rumah Anda.";
+
   } catch (error) {
-    addressInput.placeholder = "Alamat belum ditemukan. Silakan isi manual.";
+    addressInput.placeholder =
+      "Alamat gagal ditemukan. Silakan isi manual.";
   }
 }
+
 
 
     if (!customerMarker) {
