@@ -99,6 +99,7 @@ if (mapElement && window.L) {
   function setCustomerLocation(lat, lng) {
     selectedLocation = { lat, lng };
     calculateDistance(lat, lng);
+    getAddressFromCoordinates(lat, lng);
     
 // MEMBACA ALAMAT DARI KOORDINAT GPS
 async function getAddressFromCoordinates(lat, lng) {
