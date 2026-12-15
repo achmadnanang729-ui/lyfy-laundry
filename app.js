@@ -10,6 +10,27 @@ const estimateDetail = document.getElementById("estimateDetail");
 const pickupRadios = document.querySelectorAll('input[name="pickup"]');
 const addressField = document.getElementById("addressField");
 const scheduleField = document.getElementById("scheduleField");
+// PROFIL PELANGGAN LYFY
+const nameInput = document.getElementById("name");
+const phoneInput = document.getElementById("phone");
+const addressInput = document.getElementById("address");
+
+// Memuat profil pelanggan tersimpan
+const savedProfile = JSON.parse(
+  localStorage.getItem("lyfyCustomerProfile") || "{}"
+);
+
+if (nameInput && savedProfile.name) {
+  nameInput.value = savedProfile.name;
+}
+
+if (phoneInput && savedProfile.phone) {
+  phoneInput.value = savedProfile.phone;
+}
+
+if (addressInput && savedProfile.address) {
+  addressInput.value = savedProfile.address;
+}
 
 function selectedValue(name) {
   return document.querySelector(`input[name="${name}"]:checked`).value;
