@@ -98,6 +98,7 @@ if (mapElement && window.L) {
 
   function setCustomerLocation(lat, lng) {
     selectedLocation = { lat, lng };
+    calculateDistance(lat, lng);
 
     if (!customerMarker) {
       customerMarker = L.marker([lat, lng], {
